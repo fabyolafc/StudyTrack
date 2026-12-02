@@ -61,6 +61,16 @@ const getHeaders = () => {
   return headers;
 };
 
+// Sessão expirada/inválida: limpa o token e volta para o login
+const checkAuth = (res: Response) => {
+  if (res.status === 401 || res.status === 403) {
+    localStorage.removeItem("token");
+    localStorage.removeItem("session_user");
+    window.location.hash = "#/";
+    throw new Error("Sua sessão expirou. Faça login novamente.");
+  }
+};
+
 // ================= METAS =================
 
 export const getMetas = async (): Promise<Meta[]> => {
@@ -68,6 +78,7 @@ export const getMetas = async (): Promise<Meta[]> => {
     headers: getHeaders(),
   });
 
+  checkAuth(res);
   if (!res.ok) throw new Error("Erro ao buscar metas");
 
   return res.json();
@@ -83,6 +94,7 @@ export const createMeta = async (data: {
     body: JSON.stringify(data),
   });
 
+  checkAuth(res);
   if (!res.ok) throw new Error("Erro ao criar meta");
 
   return res.json();
@@ -98,6 +110,7 @@ export const updateMeta = async (
     body: JSON.stringify(data),
   });
 
+  checkAuth(res);
   if (!res.ok) throw new Error("Erro ao atualizar meta");
 
   return res.json();
@@ -109,6 +122,7 @@ export const deleteMeta = async (id: number): Promise<void> => {
     headers: getHeaders(),
   });
 
+  checkAuth(res);
   if (!res.ok) throw new Error("Erro ao deletar meta");
 };
 
@@ -119,6 +133,7 @@ export const getEstudos = async (): Promise<Estudo[]> => {
     headers: getHeaders(),
   });
 
+  checkAuth(res);
   if (!res.ok) throw new Error("Erro ao buscar estudos");
 
   return res.json();
@@ -135,6 +150,7 @@ export const createEstudo = async (data: {
     body: JSON.stringify(data),
   });
 
+  checkAuth(res);
   if (!res.ok) throw new Error("Erro ao criar estudo");
 
   return res.json();
@@ -154,6 +170,7 @@ export const updateEstudo = async (
     body: JSON.stringify(data),
   });
 
+  checkAuth(res);
   if (!res.ok) throw new Error("Erro ao atualizar estudo");
 
   return res.json();
@@ -165,5 +182,6 @@ export const deleteEstudo = async (id: number): Promise<void> => {
     headers: getHeaders(),
   });
 
+  checkAuth(res);
   if (!res.ok) throw new Error("Erro ao deletar estudo");
 };

@@ -1,6 +1,119 @@
+.item-card {
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 14px 16px;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+  animation: fade-up 0.3s ease both;
+}
+
+.item-card:hover {
+  border-color: color-mix(in srgb, var(--primary) 40%, var(--border));
+  box-shadow: var(--shadow-sm);
+}
+
+.item-card.editing {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  border-color: var(--primary);
+  background: var(--surface);
+}
+
+.edit-row {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+}
+
+.item-actions {
+  display: flex;
+  gap: 2px;
+  margin-left: auto;
+  opacity: 0.6;
+  transition: opacity 0.2s ease;
+}
+
+.item-card:hover .item-actions,
+.item-card:focus-within .item-actions {
+  opacity: 1;
+}
+
 .meta-card {
-  background: #1e1e2f;
-  padding: 15px;
-  border-radius: 10px;
-  margin: 10px 0;
+  --meta-color: var(--primary);
+}
+
+.meta-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.meta-dot {
+  flex-shrink: 0;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--meta-color);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--meta-color) 20%, transparent);
+}
+
+.meta-head h3 {
+  font-size: 0.95rem;
+  font-weight: 600;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding: 3px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 600;
+}
+
+.badge-done {
+  color: #b45309;
+  background: var(--warning-soft);
+}
+
+:root[data-theme="dark"] .badge-done {
+  color: #fbbf24;
+}
+
+.progress {
+  height: 8px;
+  margin: 12px 0 8px;
+  border-radius: 999px;
+  background: var(--surface-3);
+  overflow: hidden;
+}
+
+.progress-fill {
+  height: 100%;
+  border-radius: inherit;
+  background: linear-gradient(90deg, var(--meta-color), color-mix(in srgb, var(--meta-color) 60%, #fff));
+  transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.meta-card.done .progress-fill {
+  background: linear-gradient(90deg, #f59e0b, #fbbf24);
+}
+
+.meta-foot {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.meta-foot strong {
+  color: var(--text);
 }

@@ -1,19 +1,77 @@
 .estudo-card {
-  background: white;
-  color: #111827;
-  padding: 14px;
-  border-radius: 12px;
-  margin: 5px 0;
-  box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-}
-
-.estudo-card .card-actions {
+  --meta-color: var(--primary);
+  display: flex;
   align-items: center;
+  gap: 14px;
 }
 
-.estudo-card-date {
+.estudo-hours {
+  flex-shrink: 0;
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+  width: 52px;
+  height: 52px;
+  padding-top: 12px;
+  border-radius: 14px;
+  color: var(--meta-color);
+  background: color-mix(in srgb, var(--meta-color) 14%, transparent);
+}
+
+.estudo-hours strong {
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.estudo-hours span {
   font-size: 0.75rem;
-  color: #6b7280;
-  margin-right: auto;
+  font-weight: 600;
+  margin-left: 1px;
+}
+
+.estudo-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.estudo-body p {
+  font-size: 0.9rem;
+  font-weight: 500;
+  overflow: hidden;
+  text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.estudo-body p.muted {
+  color: var(--text-muted);
+  font-style: italic;
+}
+
+.estudo-meta {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+.tag {
+  max-width: 140px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--meta-color);
+  background: color-mix(in srgb, var(--meta-color) 14%, transparent);
+}
+
+.estudo-date {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.72rem;
+  color: var(--text-soft);
 }
