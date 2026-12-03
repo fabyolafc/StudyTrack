@@ -116,7 +116,7 @@
   padding: 32px clamp(20px, 4vw, 40px);
   border-radius: var(--radius-lg);
   color: #fff;
-  background: linear-gradient(120deg, #047857 0%, #059669 45%, #65a30d 100%);
+  background: linear-gradient(120deg, #064e3b 0%, #047857 45%, #10b981 100%);
   box-shadow: 0 20px 50px rgba(16, 185, 129, 0.25);
   animation: fade-up 0.5s ease both;
 }

@@ -2,7 +2,7 @@
 :root {
   --bg: #f4f6fb;
   --bg-accent: radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.10), transparent 40%),
-    radial-gradient(circle at 100% 0%, rgba(132, 204, 22, 0.10), transparent 40%);
+    radial-gradient(circle at 100% 0%, rgba(110, 231, 183, 0.16), transparent 40%);
   --surface: #ffffff;
   --surface-2: #f8fafc;
   --surface-3: #eef2f7;
@@ -14,8 +14,8 @@
   --primary: #10b981;
   --primary-strong: #059669;
   --primary-soft: rgba(16, 185, 129, 0.12);
-  --accent: #65a30d;
-  --accent-soft: rgba(132, 204, 22, 0.14);
+  --accent: #047857;
+  --accent-soft: rgba(110, 231, 183, 0.22);
   --warning: #f59e0b;
   --warning-soft: rgba(245, 158, 11, 0.14);
   --danger: #ef4444;
@@ -34,7 +34,7 @@
 :root[data-theme="dark"] {
   --bg: #0b1120;
   --bg-accent: radial-gradient(circle at 0% 0%, rgba(16, 185, 129, 0.12), transparent 40%),
-    radial-gradient(circle at 100% 0%, rgba(132, 204, 22, 0.08), transparent 40%);
+    radial-gradient(circle at 100% 0%, rgba(110, 231, 183, 0.16), transparent 40%);
   --surface: #111a2e;
   --surface-2: #16213a;
   --surface-3: #1d2a47;
@@ -46,8 +46,8 @@
   --primary: #34d399;
   --primary-strong: #10b981;
   --primary-soft: rgba(52, 211, 153, 0.14);
-  --accent: #a3e635;
-  --accent-soft: rgba(163, 230, 53, 0.14);
+  --accent: #6ee7b7;
+  --accent-soft: rgba(110, 231, 183, 0.14);
   --danger: #f87171;
   --danger-soft: rgba(248, 113, 113, 0.14);
 

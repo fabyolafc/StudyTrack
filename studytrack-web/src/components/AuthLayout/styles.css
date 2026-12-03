@@ -13,7 +13,7 @@
   gap: 32px;
   padding: 40px clamp(28px, 5vw, 64px);
   color: #fff;
-  background: linear-gradient(140deg, #065f46 0%, #059669 45%, #65a30d 100%);
+  background: linear-gradient(140deg, #064e3b 0%, #047857 45%, #10b981 100%);
 }
 
 .auth-hero::before {
